@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: final-assessment-api:local
+    container_name: final-assessment-api
+    working_dir: /app
+    command: fastapi dev main.py --host 0.0.0.0 --port 8000
+    ports:
+      - "8080:8000"
+    volumes:
+      - ./src:/app
+    env_file: .env
