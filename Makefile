@@ -24,7 +24,7 @@ ps:
 	docker compose ps
 
 exec:
-	docker compose run --rm --no-deps api bash
+	docker compose exec api bash
 
 pull:
 	docker compose pull
