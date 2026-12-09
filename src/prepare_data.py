@@ -78,5 +78,9 @@ if __name__ == "__main__":
     tawos_path = Path("data/raw/tawos/tawos_issues.csv")
     if tawos_path.exists():
         tawos_df = build_tawos(tawos_path)
+        main_keys = set(main_df["issuekey"].astype(str))
+        overlap = tawos_df["issuekey"].astype(str).isin(main_keys)
+        tawos_df = tawos_df[~overlap]
+        print("tawos пересечений с основным датасетом удалено:", int(overlap.sum()))
         tawos_df.to_csv(PROCESSED / "tawos_clean.csv", index=False)
         print("tawos_clean:", len(tawos_df))
