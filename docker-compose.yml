@@ -13,3 +13,22 @@ services:
       - .:/app
       - ./data:/app/data
     env_file: .env
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: final-assessment-db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/layers.sql:/docker-entrypoint-initdb.d/02_layers.sql:ro
+    env_file: .env
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U final-assessment-db -d final-assessment-db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
