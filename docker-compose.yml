@@ -6,9 +6,9 @@ services:
     image: final-assessment-api:local
     container_name: final-assessment-api
     working_dir: /app
-    command: fastapi dev src/main.py --host 0.0.0.0 --port 8000
+    command: fastapi dev api/main.py --host 0.0.0.0 --port 8000
     ports:
-      - "8080:8000"
+      - "8000:8000"
     volumes:
       - .:/app
       - ./data:/app/data
@@ -29,6 +29,25 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: final-assessment-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  kafka:
+    image: apache/kafka:3.9.1
+    container_name: final-assessment-kafka
+    ports:
+      - "9092:9092"
+      - "9094:9094"
+    env_file: .env
 
 volumes:
   pgdata:
